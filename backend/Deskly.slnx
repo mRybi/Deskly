@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Deskly.Api/Deskly.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Deskly.IntegrationTests/Deskly.IntegrationTests.csproj" />
+    <Project Path="tests/Deskly.UnitTests/Deskly.UnitTests.csproj" />
+  </Folder>
+</Solution>
