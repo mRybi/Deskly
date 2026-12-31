@@ -105,6 +105,7 @@ dotnet test backend/tests/Deskly.IntegrationTests   # needs Docker (Testcontaine
 | GET | `/api/resources/{id}` | Get one resource | 200, 404 |
 | GET | `/api/reservations` | List reservations (`resourceId`, `from`, `to`) | 200, 400 |
 | POST | `/api/reservations` | Create a reservation | 201, 400, 404, 409 |
+| DELETE | `/api/reservations/{id}` | Remove reservation | 204, 404, 409 |
 
 All timestamps are UTC, for example `2026-12-18T12:00:00Z`. OpenAPI document is served in development at `/openapi/v1.json`.
 
@@ -133,11 +134,9 @@ deskly/
 - The `Location` header of `POST /api/reservations` points to an endpoint that does not exist yet (`GET /api/reservations/{id}`).
 - The calendar shows Monday to Friday, 08:00 to 18:00 only.
 - `GET /api/reservations` has no pagination; use `from` and `to` to limit the range.
-- Reservations cannot be cancelled or edited yet.
+- Any client can cancel any reservation until authentication is in place.
 
 ## Roadmap
-
-Tick items off as they are finished (`- [ ]` to `- [x]`).
 
 ### Done
 
@@ -158,8 +157,8 @@ Tick items off as they are finished (`- [ ]` to `- [x]`).
 - [ ] Describe responses in OpenAPI (201, 400, 404, 409)
 - [ ] UTC value converter so dates read from the database always carry `Z`
 - [ ] `GET /api/reservations/{id}` (fixes the `Location` header)
-- [ ] `DELETE /api/reservations/{id}` and a cancel button in the UI
-- [ ] "My reservations" page
+- [x] `DELETE /api/reservations/{id}` and a cancel button in the UI
+- [x] "My reservations" page PS After Login feature list will be filltered by User
 
 ### Authentication and roles
 
