@@ -17,3 +17,12 @@ export function getReservations(resourceId: number, from: Date, to: Date, signal
   });
   return api<Reservation[]>(`${RESERVATION_URL}?${params}`, { signal });
 }
+
+export function getUpcomingReservations(signal?: AbortSignal) {
+  const params = new URLSearchParams({ from: new Date().toISOString() });
+  return api<Reservation[]>(`${RESERVATION_URL}?${params}`, { signal });
+}
+
+export function deleteReservation(id: number) {
+  return api<void>(`${RESERVATION_URL}/${id}`, { method: "DELETE" });
+}

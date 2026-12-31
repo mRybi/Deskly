@@ -98,7 +98,36 @@ public static class ReservationEndpoints
                 }
             }
         });
+
+        g.MapDelete("/{id:int}", static async (
+            int id,
+            AppDbContext db,
+            TimeProvider timeProvider,
+            CancellationToken ct) =>
+        {
+            var startUtc = await db.Reservations
+                .Where(r => r.Id == id)
+                .Select(r => (DateTime?)r.StartUtc)
+                .FirstOrDefaultAsync(ct);
+
+            if (startUtc is null)
+                return Results.Problem(
+                    statusCode: StatusCodes.Status404NotFound,
+                    title: "Nie znaleziono rezerwacji.",
+                    detail: $"Rezerwacja o id {id} nie istnieje.");
+
+            if (startUtc <= timeProvider.GetUtcNow().UtcDateTime)
+                return Results.Problem(
+                    statusCode: StatusCodes.Status409Conflict,
+                    title: "Nie można anulować rezerwacji, która już się rozpoczęła.");
+
+            await db.Reservations.Where(r => r.Id == id).ExecuteDeleteAsync(ct);
+
+            return Results.NoContent();
+        });
     }
+
+
 
     public static bool TryParseUtc(string? value, out DateTime result)
     {
